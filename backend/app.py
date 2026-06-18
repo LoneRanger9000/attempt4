@@ -17,13 +17,7 @@ def get_students():
     Route to fetch all students from the database
     return: Array of student objects
     """
-    # TODO: replace with your implementation. This is a mock response
     return jsonify(db.get_all_students()), 200
-    # return jsonify([
-    #     {'course': 'COMP1531', 'id': 1, 'mark': 85, 'name': 'Alice Zhang'},
-    #     {'course': 'COMP1531', 'id': 2, 'mark': 72, 'name': 'Bob Smith'}
-    # ]), 200
-
 
 @app.route("/students", methods=["POST"])
 def create_student():
@@ -37,6 +31,7 @@ def create_student():
 
     # Getting the request body - replace with your implementation
     student_data = request.json
+
     if not student_data:
         return jsonify({"error": "Request body is required"}), 404
 
@@ -55,7 +50,6 @@ def create_student():
             return jsonify({"error": "mark should be between 0 and 100"}), 404
         student = db.insert_student(name, course, mark)
     return jsonify(student), 201
-
 
 @app.route("/students/<int:student_id>", methods=["PUT"])
 def update_student(student_id):
@@ -96,6 +90,7 @@ def delete_student(student_id):
     Route to delete student by id
     return: The deleted student
     """
+
     student = db.get_student_by_id(student_id)
     if not student:
         return jsonify({"error": "Student not found"}), 404
@@ -103,7 +98,6 @@ def delete_student(student_id):
     db.delete_student(student_id)
 
     return jsonify(student), 200
-
 
 
 @app.route("/stats")
